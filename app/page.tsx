@@ -76,11 +76,15 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="sec-head">
             <span className="eyebrow">Fig. 01 · What we do</span>
-            <h2>Four ways we work, one standard across all of them.</h2>
+            <h2>Five ways we work, one standard across all of them.</h2>
           </Reveal>
           <Reveal className="lanes">
             {LANES.map((l) => (
-              <a key={l.slug} className="lane" href={`/${l.slug}/`}>
+              <a
+                key={l.slug}
+                className={l.feature ? 'lane lane-wide' : 'lane'}
+                href={`/${l.slug}/`}
+              >
                 <span className="idx">{l.code}</span>
                 <h3 style={{ viewTransitionName: `lane-title-${l.slug}` }}>
                   {l.title}

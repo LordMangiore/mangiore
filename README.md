@@ -24,12 +24,12 @@ npm run build    # static export to ./out
 
 - `app/` — routes
   - `page.tsx` — homepage
-  - `[lane]/page.tsx` — the four lane pages (generated from `lib/lanes.ts`)
+  - `[lane]/page.tsx` — the lane pages (generated from `lib/lanes.ts`)
   - `layout.tsx` — fonts, metadata, shared chrome
   - `sitemap.ts`, `robots.ts` — emitted as `sitemap.xml` / `robots.txt`
 - `components/` — `TopBar`, `Footer`, `Reveal` (scroll reveal)
 - `lib/site.ts` — entity facts (name, email, location, principal, flagship)
-- `lib/lanes.ts` — the four lanes: copy, metadata, "what's included" lists
+- `lib/lanes.ts` — the lanes: copy, metadata, "what's included" lists
 - `reference/` — the previous site versions, kept for copy reference only
 
 ## Content

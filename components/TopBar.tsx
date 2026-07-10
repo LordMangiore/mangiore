@@ -11,21 +11,41 @@ export default function TopBar() {
           {SITE.name}
           <span className="dot">.</span>
         </a>
-        <nav className="nav" aria-label="Primary">
-          <a href="/work/">Work</a>
-          <a href="/approach/">Approach</a>
-          <a
-            className="ext"
-            href={SITE.flagship.url}
-            target="_blank"
-            rel="noopener"
-          >
-            {SITE.flagship.name}
-          </a>
-          <a className="cta-mini" href="/contact/">
-            Contact
-          </a>
-        </nav>
+        <div className="topbar-right">
+          {/* Below 620px the inline links collapse into this disclosure. No
+              client JS: internal links are full document loads, so navigating
+              closes the panel on its own. */}
+          <details className="menu">
+            <summary>Menu</summary>
+            <nav className="menu-panel" aria-label="Menu">
+              <a href="/work/">Work</a>
+              <a href="/approach/">Approach</a>
+              <a
+                className="ext"
+                href={SITE.flagship.url}
+                target="_blank"
+                rel="noopener"
+              >
+                {SITE.flagship.name}
+              </a>
+            </nav>
+          </details>
+          <nav className="nav" aria-label="Primary">
+            <a href="/work/">Work</a>
+            <a href="/approach/">Approach</a>
+            <a
+              className="ext"
+              href={SITE.flagship.url}
+              target="_blank"
+              rel="noopener"
+            >
+              {SITE.flagship.name}
+            </a>
+            <a className="cta-mini" href="/contact/">
+              Contact
+            </a>
+          </nav>
+        </div>
       </div>
     </header>
   );

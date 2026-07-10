@@ -134,7 +134,7 @@ export default async function LanePage({
         <div className="wrap">
           <Reveal className="sec-head">
             <span className="eyebrow">Also</span>
-            <h2>The other three lanes.</h2>
+            <h2>The other lanes.</h2>
           </Reveal>
           <Reveal className="related-grid">
             {otherLanes(lane.slug).map((l) => (

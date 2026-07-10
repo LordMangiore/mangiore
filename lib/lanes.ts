@@ -1,4 +1,4 @@
-// The four lanes. Each is a real, crawlable page with its own title,
+// The lanes. Each is a real, crawlable page with its own title,
 // description, genuine copy, and a concrete "what's included" list.
 // Copy follows the house voice: declarative, no filler, no em-dashes.
 
@@ -13,6 +13,7 @@ export type Lane = {
   lead: string; // opening statement on the lane page
   body: string[]; // body paragraphs
   included: { label: string; detail: string }[]; // what's included spec list
+  feature?: boolean; // spans the full row on the homepage grid
 };
 
 export const LANES: Lane[] = [
@@ -106,6 +107,30 @@ export const LANES: Lane[] = [
       { label: 'Prioritization', detail: 'Hard calls on what ships, what waits, and what gets cut' },
       { label: 'Standards', detail: 'A written bar for quality the team can hold without you in the room' },
       { label: 'Accountability', detail: 'A senior owner on the hook for the result, at a fraction of a hire' },
+    ],
+  },
+  {
+    slug: 'platform-transformation',
+    code: 'A5',
+    feature: true,
+    title: 'Platform transformation',
+    metaTitle: 'Platform Transformation | Mangiore',
+    metaDescription:
+      'Replacing the core platform a business runs on, without taking the business offline. Staged cutover, legacy retirement, compliance, and data migration, held to a product standard.',
+    summary:
+      'Replacing the system a business actually runs on, while it keeps running on it. The legacy stack retires on a schedule. Nothing goes dark.',
+    situation:
+      'A system of record older than most of your staff, holding the entire operation together, and no safe way anyone can see to replace it.',
+    lead: 'We replace the platform a business runs on without taking the business offline. The legacy system retires on a schedule, not over a weekend.',
+    body: [
+      'The core system is the one nobody will let you touch. It holds the orders, the money, the legal record, and the accumulated knowledge of everyone who ever built a workaround for its limits. Replacing it is not a technical problem first. It is a sequencing problem, and the sequence is what keeps revenue moving while the thing underneath it changes.',
+      'So we stage it. Old and new run alongside each other, bridged in both directions, until the new one has earned the traffic. Then the old one goes away. The half of this work nobody photographs is the half that decides whether it worked: custody and provenance for every object of value moving through the operation, compliance rules encoded rather than remembered, and paperwork that has to be legally correct on the first attempt, in every jurisdiction you operate in.',
+    ],
+    included: [
+      { label: 'Sequencing', detail: 'A staged rollout that retires the legacy system without ever taking the business offline' },
+      { label: 'Core systems', detail: 'ERP, CRM, and the system of record, rebuilt as one source of truth' },
+      { label: 'Compliance', detail: 'Rules engines for the tax, title, and transfer obligations that differ by jurisdiction' },
+      { label: 'Migration', detail: 'Data bridged, reconciled in both directions, and verified before anything is switched off' },
     ],
   },
 ];

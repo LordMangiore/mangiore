@@ -192,10 +192,10 @@ a {
   content: ' ↗';
   color: var(--steel);
 }
-@media (max-width: 620px) {
-  .nav a:not(.cta-mini) {
-    display: none;
-  }
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.4rem);
 }
 .cta-mini {
   border: 1px solid var(--ink);
@@ -206,6 +206,66 @@ a {
 .cta-mini:hover {
   background: var(--ink);
   color: var(--paper) !important;
+}
+
+/* ---- mobile menu (no JS) ---- */
+.menu {
+  display: none;
+}
+.menu > summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  user-select: none;
+}
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+.menu > summary::after {
+  content: ' +';
+  color: var(--steel);
+}
+.menu[open] > summary {
+  color: var(--ink);
+}
+.menu[open] > summary::after {
+  content: ' ×';
+}
+.menu-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.menu-panel a {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 1rem clamp(1.1rem, 5vw, 2rem);
+  border-top: 1px solid var(--rule);
+}
+.menu-panel .ext::after {
+  content: ' ↗';
+  color: var(--steel);
+}
+@media (max-width: 620px) {
+  .nav a:not(.cta-mini) {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
 }
 
 /* ---- hero ---- */
@@ -315,6 +375,18 @@ section {
 }
 .lane:nth-child(4n) {
   border-right: 0;
+}
+/* The feature lane takes the whole row. It is the ceiling of what we take on,
+   so it does not sit in the grid as one cell among equals. */
+.lane-wide {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+.lane-wide h3 {
+  font-size: 1.5rem;
+}
+.lane-wide p {
+  max-width: 68ch;
 }
 .lane:hover {
   background: var(--paper-2);
@@ -1171,12 +1243,23 @@ footer {
 }
 .related-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0;
   border-top: 1px solid var(--rule);
 }
-.related-grid .lane:nth-child(3n) {
+.related-grid .lane:nth-child(4n) {
   border-right: 0;
+}
+@media (max-width: 900px) {
+  .related-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .related-grid .lane:nth-child(4n) {
+    border-right: 1px solid var(--rule);
+  }
+  .related-grid .lane:nth-child(2n) {
+    border-right: 0;
+  }
 }
 @media (max-width: 760px) {
   .related-grid {
