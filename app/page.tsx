@@ -1,5 +1,3 @@
-import Reveal from '@/components/Reveal';
-import HeroDimensions from '@/components/HeroDimensions';
 import { SITE } from '@/lib/site';
 import { LANES } from '@/lib/lanes';
 import { PRINCIPLES } from '@/lib/principles';
@@ -38,157 +36,106 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
 
-      {/* HERO */}
       <section className="hero">
         <div className="wrap">
-          <HeroDimensions>
-            <p className="eyebrow enter d1">
-              {SITE.tagline} · {SITE.location}
-            </p>
-            <h1 className="enter d2">
-              We build great digital things. We ship <em>our own</em> to prove
-              it.
-            </h1>
-            <p className="sub enter d3">
-              Mangiore designs, builds, and runs software to a product standard
-              most shops only pitch. The same rigor is what makes an established
-              business genuinely modern.
-            </p>
-            <div className="actions enter d4">
-              <a className="btn btn-solid" href="/contact/">
-                Start a project
-              </a>
-              <a
-                className="btn btn-ghost"
-                href={SITE.flagship.url}
-                target="_blank"
-                rel="noopener"
-              >
-                Visit {SITE.flagship.name} ↗
-              </a>
-            </div>
-          </HeroDimensions>
-        </div>
-      </section>
-
-      {/* WORK / LANES */}
-      <section id="work">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <span className="eyebrow">Fig. 01 · What we do</span>
-            <h2>Five ways we work, one standard across all of them.</h2>
-          </Reveal>
-          <Reveal className="lanes">
-            {LANES.map((l) => (
-              <a
-                key={l.slug}
-                className={l.feature ? 'lane lane-wide' : 'lane'}
-                href={`/${l.slug}/`}
-              >
-                <span className="idx">{l.code}</span>
-                <h3 style={{ viewTransitionName: `lane-title-${l.slug}` }}>
-                  {l.title}
-                </h3>
-                <p>{l.summary}</p>
-                <span className="go">Read more ↗</span>
-              </a>
-            ))}
-          </Reveal>
-          <div className="specrule rdraw" aria-hidden="true" />
-          <Reveal className="specrow">
-            <span>{SITE.legalName}</span>
-            <span>Built to a standard</span>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FLAGSHIP */}
-      <section className="flagship" id="flagship">
-        <div className="wrap">
-          <div className="flag-grid">
-            <Reveal>
-              <p className="eyebrow">Flagship · shipped, not theoretical</p>
-              <div className="flag-name">
-                {SITE.flagship.name}{' '}
-                <span className="live">
-                  <span className="pip"></span>Live
-                </span>
-              </div>
-              <p>
-                An AI-native study platform that turns your material into a
-                deck, with a narrator that actually teaches it. We designed it,
-                built it, and run it. Go see for yourself.
-              </p>
-              <div className="flag-cta">
-                <a
-                  className="btn btn-ghost"
-                  href={SITE.flagship.url}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Visit {SITE.flagship.domain} ↗
-                </a>
-              </div>
-            </Reveal>
-            <Reveal as="ul" className="flag-spec">
-              <li>
-                <span>Category</span>
-                <span>{SITE.flagship.category}</span>
-              </li>
-              <li>
-                <span>Status</span>
-                <span>{SITE.flagship.status}</span>
-              </li>
-              <li>
-                <span>Platform</span>
-                <span>{SITE.flagship.platform}</span>
-              </li>
-              <li>
-                <span>Owner</span>
-                <span>{SITE.legalName}</span>
-              </li>
-            </Reveal>
+          <h1>We design, build, and run software.</h1>
+          <p className="sub">
+            Mangiore is a small product studio near St. Louis. We build web
+            apps and platforms, connect the systems a business already runs on,
+            and help established companies catch up online. We also run our own
+            product, {SITE.flagship.name}, so we live with the same decisions we
+            make for clients.
+          </p>
+          <div className="actions">
+            <a className="btn btn-solid" href="/contact/">
+              Start a project
+            </a>
+            <a className="text-link" href="#services">
+              See what we do
+            </a>
           </div>
         </div>
       </section>
 
-      {/* APPROACH */}
+      <section id="services" className="services">
+        <div className="wrap">
+          <h2 className="sec-title">What we do</h2>
+          <ul className="lanes">
+            {LANES.map((l) => (
+              <li key={l.slug}>
+                <a className="lane" href={`/${l.slug}/`}>
+                  <h3>{l.title}</h3>
+                  <p>{l.summary}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="flagship" id="flagship">
+        <div className="wrap flag-grid">
+          <div>
+            <p className="kicker">Our own product</p>
+            <h2 className="flag-name">{SITE.flagship.name}</h2>
+            <p>
+              {SITE.flagship.name} turns your notes and readings into study
+              decks, with a narrator that walks you through them. We designed
+              it, built it, and keep it running, which is where most of our
+              opinions about software come from.
+            </p>
+            <p className="flag-cta">
+              <a href={SITE.flagship.url} target="_blank" rel="noopener">
+                Visit {SITE.flagship.domain}
+              </a>
+            </p>
+          </div>
+          <dl className="flag-spec">
+            <div>
+              <dt>Category</dt>
+              <dd>{SITE.flagship.category}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{SITE.flagship.status}</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>{SITE.flagship.platform}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
       <section id="approach">
         <div className="wrap">
-          <Reveal className="sec-head">
-            <span className="eyebrow">Fig. 02 · How we work</span>
-            <h2>We hold the line on what right is.</h2>
-            <a className="sec-more" href="/approach/">
-              Read the full approach →
+          <div className="sec-head">
+            <h2 className="sec-title">How we work</h2>
+            <a className="text-link" href="/approach/">
+              More on our approach
             </a>
-          </Reveal>
+          </div>
           <div className="principles">
             {PRINCIPLES.map((p) => (
-              <Reveal className="principle" key={p.code}>
-                <span className="n">{p.code}</span>
+              <div className="principle" key={p.code}>
                 <h3>{p.title}</h3>
                 <p>{p.short}</p>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA BAND */}
       <section className="band">
         <div className="wrap">
-          <Reveal as="p" className="eyebrow">
-            Start here
-          </Reveal>
-          <Reveal as="h2">
-            Have something worth building? Or a business that should already
-            feel modern?
-          </Reveal>
-          <Reveal>
-            <a className="btn" href={`mailto:${SITE.email}`}>
-              {SITE.email}
-            </a>
-          </Reveal>
+          <h2>Have a project in mind?</h2>
+          <p>
+            Send a short note about what you&apos;re working on. We usually
+            reply within a day.
+          </p>
+          <a className="btn btn-light" href="/contact/">
+            Get in touch
+          </a>
         </div>
       </section>
     </>

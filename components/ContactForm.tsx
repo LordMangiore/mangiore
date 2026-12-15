@@ -4,39 +4,28 @@ import { useState } from 'react';
 import { LANES } from '@/lib/lanes';
 import { SITE } from '@/lib/site';
 
-// Contact intake, submitted to Netlify Forms (no backend). The form is a real,
-// native form so it works without JS and so Netlify can detect it at deploy;
-// JS enhances it with an inline, on-brand "received" state. A honeypot field
-// catches bots without a captcha.
+// Contact form, submitted to Netlify Forms (no backend). It is a real form so
+// it still works without JS; with JS it posts in the background and shows a
+// thank-you inline. Netlify registers the form from public/__forms.html, so
+// the field names here must match that file. A honeypot field catches bots.
 type State = 'idle' | 'sending' | 'done' | 'error';
-
-function reference() {
-  const d = new Date();
-  const stamp =
-    `${d.getFullYear()}` +
-    `${`${d.getMonth() + 1}`.padStart(2, '0')}` +
-    `${`${d.getDate()}`.padStart(2, '0')}`;
-  const tail = Math.floor(1000 + Math.random() * 9000);
-  return `MGR-${stamp}-${tail}`;
-}
 
 export default function ContactForm() {
   const [state, setState] = useState<State>('idle');
-  const [ref, setRef] = useState('');
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = new FormData(form);
+    const body = new URLSearchParams();
+    new FormData(form).forEach((value, key) => body.append(key, String(value)));
     setState('sending');
     try {
-      const res = await fetch('/', {
+      const res = await fetch('/__forms.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+        body: body.toString(),
       });
       if (!res.ok) throw new Error(`${res.status}`);
-      setRef(reference());
       setState('done');
     } catch {
       setState('error');
@@ -45,18 +34,12 @@ export default function ContactForm() {
 
   if (state === 'done') {
     return (
-      <div className="form-success">
-        <p className="eyebrow" style={{ color: 'var(--pine-bright)' }}>
-          Received
-        </p>
-        <h3 className="success-h">Logged as a new project inquiry.</h3>
+      <div className="form-success" role="status">
+        <h2 className="success-h">Thanks, we got it.</h2>
         <p className="success-p">
-          We read every one. Nicho will reply, usually within a day. If it is
-          urgent, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{' '}
-          directly.
-        </p>
-        <p className="success-ref">
-          Ref · <b>{ref}</b>
+          {SITE.principal.split(' ')[0]} will get back to you, usually within a
+          day. If it&apos;s urgent, email{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
       </div>
     );
@@ -72,18 +55,18 @@ export default function ContactForm() {
       onSubmit={onSubmit}
       className="contact-form"
     >
-      {/* Netlify form plumbing */}
       <input type="hidden" name="form-name" value="contact" />
-      <p className="hp">
+      <p className="hp" aria-hidden="true">
         <label>
-          Do not fill this out: <input name="bot-field" tabIndex={-1} />
+          Leave this empty:{' '}
+          <input name="bot-field" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
 
       <div className="form-row">
         <div className="field">
           <label className="flabel" htmlFor="name">
-            Your name
+            Name
           </label>
           <input id="name" name="name" type="text" required autoComplete="name" />
         </div>
@@ -103,15 +86,14 @@ export default function ContactForm() {
 
       <div className="field">
         <label className="flabel" htmlFor="where">
-          Where you are
+          What do you need help with?{' '}
+          <span className="optional">Optional</span>
         </label>
         <select id="where" name="where" defaultValue="">
-          <option value="" disabled>
-            Pick the closest fit
-          </option>
+          <option value="">Choose one</option>
           {LANES.map((l) => (
             <option key={l.slug} value={l.title}>
-              {l.code} · {l.title}
+              {l.title}
             </option>
           ))}
           <option value="Not sure yet">Not sure yet</option>
@@ -120,14 +102,14 @@ export default function ContactForm() {
 
       <div className="field">
         <label className="flabel" htmlFor="message">
-          What right looks like
+          Tell us a bit about it
         </label>
         <textarea
           id="message"
           name="message"
           required
-          rows={5}
-          placeholder="The outcome you want. Be as plain or as detailed as you like."
+          rows={6}
+          placeholder="What you're working on, where it's stuck, and any timing we should know about."
         />
       </div>
 
@@ -137,18 +119,14 @@ export default function ContactForm() {
           className="btn btn-solid"
           disabled={state === 'sending'}
         >
-          {state === 'sending' ? 'Sending…' : 'Start the conversation →'}
+          {state === 'sending' ? 'Sending…' : 'Send message'}
         </button>
-        <span className="form-alt">
-          Prefer email? <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </span>
       </div>
 
       {state === 'error' && (
         <p className="form-error" role="alert">
-          Something went wrong sending that. Please email{' '}
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will pick it
-          up right away.
+          Sorry, that didn&apos;t go through. Please email{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> instead.
         </p>
       )}
     </form>

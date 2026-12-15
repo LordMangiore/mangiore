@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
-import Reveal from '@/components/Reveal';
-import MeasureLine from '@/components/MeasureLine';
 import { SITE } from '@/lib/site';
 import { LANES } from '@/lib/lanes';
 
 export const metadata: Metadata = {
   title: 'The Work',
   description:
-    'You came here with a problem, not to look at other people’s. This page is about your situation and where it can go, not a gallery of someone else’s.',
+    'The situations clients usually bring to Mangiore, and the kind of work that helps with each.',
   alternates: { canonical: '/work/' },
   openGraph: {
     type: 'website',
     title: 'The Work | Mangiore',
     description:
-      'No gallery of other people’s work. You are here with a problem. That is the subject.',
+      'Common starting points, and what we do about each.',
     url: `${SITE.baseUrl}/work/`,
     images: [SITE.ogImage],
   },
@@ -22,97 +20,43 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      {/* THESIS */}
-      <section className="lane-hero">
+      <section className="page-hero">
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="/">{SITE.name}</a>
-            <span className="sep">/</span>
-            <span>Work</span>
-          </nav>
-          <p className="eyebrow">Fig. 03 · The work</p>
-          <h1 className="lane-title">You&apos;re here with a problem.</h1>
-          <p className="lane-lead">
-            This is the page where a studio shows you everyone else&apos;s. We
-            left it blank, on purpose. Other people&apos;s problems are not the
-            conversation. Yours is.
+          <h1 className="page-title">Where clients usually start</h1>
+          <p className="page-lead">
+            Our best public example is{' '}
+            <a href={SITE.flagship.url} target="_blank" rel="noopener">
+              {SITE.flagship.name}
+            </a>
+            , the product we build and run ourselves. Client work tends to begin
+            with one of the situations below. If one sounds familiar, the link
+            next to it explains what we&apos;d do.
           </p>
-          <MeasureLine label="This page · column" />
         </div>
       </section>
 
-      {/* THE BLANK GALLERY (wireframe) */}
-      <section style={{ paddingTop: 0 }}>
+      <section className="page-body">
         <div className="wrap">
-          <Reveal className="wf-block">
-            <p className="wf-anno">Reserved · other people&apos;s work</p>
-            <div className="wf-frame wf-wide" aria-hidden="true">
-              <span className="wf-label">Intentionally blank</span>
-            </div>
-            <div className="wf-grid" aria-hidden="true">
-              <div className="wf-frame">
-                <span className="wf-label">Case study</span>
+          <div className="mirror">
+            {LANES.map((l) => (
+              <div className="mirror-row" key={l.slug}>
+                <p className="mirror-you">{l.situation}</p>
+                <a className="mirror-go" href={`/${l.slug}/`}>
+                  {l.title} <span aria-hidden="true">→</span>
+                </a>
               </div>
-              <div className="wf-frame">
-                <span className="wf-label">Client logo</span>
-              </div>
-              <div className="wf-frame">
-                <span className="wf-label">Testimonial</span>
-              </div>
-            </div>
-            <p className="wf-note">
-              ↳ A portfolio fills this space with case studies and logos. We
-              don&apos;t keep one. The only project worth talking about is the
-              one you walked in with.
-            </p>
-          </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* YOUR PROBLEM (the one filled block) */}
-      <section style={{ paddingTop: 'clamp(2rem,4vw,3rem)' }}>
-        <div className="wrap">
-          <Reveal className="wf-reserved">
-            <p className="wf-anno wf-anno-active">Active · your project</p>
-            <h2 className="wf-h">Your problem is the brief.</h2>
-            <p className="wf-lead">
-              Find yourself below. The left is where you are. The right is where
-              it goes.
-            </p>
-            <div className="mirror-head" aria-hidden="true">
-              <span></span>
-              <span>Where you are</span>
-              <span>Where it goes</span>
-            </div>
-            <div className="mirror">
-              {LANES.map((l) => (
-                <div className="mirror-row" key={l.slug}>
-                  <span className="mirror-code">{l.code}</span>
-                  <p className="mirror-you">{l.situation}</p>
-                  <a className="mirror-go" href={`/${l.slug}/`}>
-                    {l.title} <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* CTA */}
       <section className="band">
         <div className="wrap">
-          <Reveal as="p" className="eyebrow">
-            The next move
-          </Reveal>
-          <Reveal as="h2">
-            Bring the problem. We&apos;ll tell you what right looks like.
-          </Reveal>
-          <Reveal>
-            <a className="btn" href="/contact/">
-              Start the conversation →
-            </a>
-          </Reveal>
+          <h2>Not sure which one fits?</h2>
+          <p>That&apos;s normal. Describe the problem and we&apos;ll figure it out together.</p>
+          <a className="btn btn-light" href="/contact/">
+            Get in touch
+          </a>
         </div>
       </section>
     </>

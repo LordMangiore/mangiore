@@ -24,7 +24,7 @@ export default function NotFound() {
   return (
     <section className="hero">
       <div className="wrap">
-        <p className="eyebrow">Error 404 &mdash; off the map</p>
+        <p className="kicker">404</p>
 
         <div className={styles.bignum} aria-hidden="true">
           4<span className={styles.accent}>0</span>4
@@ -48,12 +48,12 @@ export default function NotFound() {
           </g>
         </svg>
 
-        <h1 className="lane-title" style={{ maxWidth: '20ch' }}>
-          This one drifted off the path.
+        <h1 className="page-title" style={{ maxWidth: '20ch' }}>
+          We couldn&apos;t find that page.
         </h1>
-        <p className="lane-lead">
-          We build things that don&apos;t fall over, so consider this the single path we never built.
-          The link is wrong, or the page moved on. Everything that still exists is one click away.
+        <p className="page-lead">
+          The link may be out of date, or the page may have moved. Try the
+          homepage instead.
         </p>
 
         <div className="actions">

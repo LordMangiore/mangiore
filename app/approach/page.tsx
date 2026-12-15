@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
-import Reveal from '@/components/Reveal';
-import MeasureLine from '@/components/MeasureLine';
 import { SITE } from '@/lib/site';
 import { PRINCIPLES } from '@/lib/principles';
 
 export const metadata: Metadata = {
   title: 'Approach',
   description:
-    'How Mangiore works: we run our own product, we hold a written standard, we refuse to trade taste for uptime, and we say no to the easy version.',
+    'How Mangiore works: we run our own product, agree on quality targets up front, give design and reliability equal attention, and are honest about shortcuts.',
   alternates: { canonical: '/approach/' },
   openGraph: {
     type: 'article',
     title: 'Approach | Mangiore',
     description:
-      'The standard we hold, said plainly. Four principles we do not renegotiate under pressure.',
+      'Four things that shape how we work with clients.',
     url: `${SITE.baseUrl}/approach/`,
     images: [SITE.ogImage],
   },
@@ -22,58 +20,41 @@ export const metadata: Metadata = {
 export default function ApproachPage() {
   return (
     <>
-      <section className="lane-hero">
+      <section className="page-hero">
         <div className="wrap">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="/">{SITE.name}</a>
-            <span className="sep">/</span>
-            <span>Approach</span>
-          </nav>
-          <p className="eyebrow">Fig. 02 · How we work</p>
-          <h1 className="lane-title">We hold the line on what right is.</h1>
-          <p className="lane-lead">
-            A lot of what goes wrong in software is decided long before the
-            code, in the quiet willingness to accept less than right. We are not
-            willing. Here is what that looks like in practice.
+          <h1 className="page-title">How we work</h1>
+          <p className="page-lead">
+            Most problems in software projects start long before the code, with
+            small compromises nobody quite decided to make. These are the habits
+            we use to avoid that.
           </p>
-          <MeasureLine label="Approach · column" />
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section className="page-body">
         <div className="wrap">
-          <div className="approach-list">
+          <ol className="approach-list">
             {PRINCIPLES.map((p) => (
-              <Reveal className="approach-item" key={p.code}>
-                <div className="approach-mark">
-                  <span className="n">{p.code}</span>
-                </div>
+              <li className="approach-item" key={p.code}>
+                <h2>{p.title}</h2>
                 <div className="approach-body">
-                  <h2>{p.title}</h2>
                   {p.long.map((para, i) => (
                     <p key={i}>{para}</p>
                   ))}
                 </div>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="band">
         <div className="wrap">
-          <Reveal as="p" className="eyebrow">
-            The next move
-          </Reveal>
-          <Reveal as="h2">
-            If that is the standard you want held, let&apos;s talk.
-          </Reveal>
-          <Reveal>
-            <a className="btn" href="/contact/">
-              Start the conversation →
-            </a>
-          </Reveal>
+          <h2>Want to work this way?</h2>
+          <p>Tell us what you&apos;re working on.</p>
+          <a className="btn btn-light" href="/contact/">
+            Get in touch
+          </a>
         </div>
       </section>
     </>

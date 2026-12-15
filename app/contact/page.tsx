@@ -5,13 +5,13 @@ import { SITE } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Start a project with Mangiore. Tell us where you are and what right looks like. Your note goes straight to the principal, not a queue.',
+    'Get in touch with Mangiore about a project. Messages go straight to the principal, who usually replies within a day.',
   alternates: { canonical: '/contact/' },
   openGraph: {
     type: 'website',
     title: 'Contact | Mangiore',
     description:
-      'Tell us where you are and what right looks like. It goes straight to a person.',
+      'Tell us about your project. Messages go straight to a person, usually answered within a day.',
     url: `${SITE.baseUrl}/contact/`,
     images: [SITE.ogImage],
   },
@@ -19,41 +19,33 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="lane-hero" style={{ paddingBottom: 'clamp(3rem,7vw,6rem)' }}>
+    <section className="page-hero contact-page">
       <div className="wrap">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <a href="/">{SITE.name}</a>
-          <span className="sep">/</span>
-          <span>Contact</span>
-        </nav>
-        <p className="eyebrow">Fig. 04 · Contact</p>
-        <h1 className="lane-title">Let&apos;s draw it up.</h1>
-        <p className="lane-lead">
-          Every project starts as a spec. Tell us where you are and what right
-          looks like. We read everything.
+        <h1 className="page-title">Tell us about your project.</h1>
+        <p className="page-lead">
+          A few lines is plenty. We&apos;ll ask follow-up questions if we need
+          them.
         </p>
 
         <div className="contact-grid">
           <ContactForm />
           <aside className="contact-aside">
             <div className="aside-block">
-              <p className="flabel">What happens next</p>
+              <h2 className="aside-h">What happens next</h2>
               <p>
-                Your note goes straight to {SITE.principal}, not a queue. We
-                reply, usually within a day, and we will tell you plainly if it
-                is not a fit.
+                {SITE.principal} reads every message and usually replies within
+                a day. If we&apos;re not the right fit, we&apos;ll say so and
+                point you somewhere better if we can.
               </p>
             </div>
             <div className="aside-block">
-              <p className="flabel">Direct</p>
+              <h2 className="aside-h">Email</h2>
               <p>
-                <a className="inline-link" href={`mailto:${SITE.email}`}>
-                  {SITE.email}
-                </a>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               </p>
             </div>
             <div className="aside-block">
-              <p className="flabel">Studio</p>
+              <h2 className="aside-h">Location</h2>
               <p>{SITE.location}</p>
             </div>
           </aside>

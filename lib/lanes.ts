@@ -1,10 +1,9 @@
-// The lanes. Each is a real, crawlable page with its own title,
-// description, genuine copy, and a concrete "what's included" list.
-// Copy follows the house voice: declarative, no filler, no em-dashes.
+// Services. Each one becomes its own page with a title, description, body
+// copy, and a "what's included" list. Keep the copy plain and specific.
 
 export type Lane = {
   slug: string;
-  code: string; // mono index code, e.g. A1
+  code: string; // short internal id
   title: string; // short nav/heading title
   metaTitle: string; // <title>
   metaDescription: string;
@@ -25,18 +24,18 @@ export const LANES: Lane[] = [
     metaDescription:
       'Web, apps, and platforms taken from idea to shipped. Designed, engineered, and operated to a product standard by the studio that builds and runs its own software.',
     summary:
-      'Web, apps, and platforms taken from idea to shipped. Designed, engineered, and run, not mocked up and handed off.',
+      'Web apps and platforms, from first sketch to launch and beyond. The same people design it, build it, and keep it running.',
     situation:
-      'A product worth building, and a quiet worry that the finished thing will not match the picture in your head.',
-    lead: 'We take products from idea to shipped, then keep them running. The same people design the interface, write the code, and own what happens after launch.',
+      'You have a product idea or an early version, and you need people who can design and build the whole thing.',
+    lead: 'We take products from idea to launch, then help keep them running. The same small team designs the interface, writes the code, and sticks around after launch.',
     body: [
-      'Most shops draw the picture and leave before the hard part. We build for the version of you that has to live with the result, because that is exactly the position we are in with our own product. Decisions get made by people who will be on the hook for them.',
-      'A build is one continuous responsibility from the first sketch to the thing running in production. Design that ignores how it gets built produces drawings. Engineering that ignores how it feels produces machinery. We hold both at once, which is the only way either one comes out right.',
+      'We run our own product, so we know what it is like to live with a system after the launch announcement. That makes us careful about the decisions that are cheap to make early and expensive to change later.',
+      'Because design and engineering happen in the same place, ideas get checked against what is practical to build early on, and technical choices get checked against what people will actually see and use.',
     ],
     included: [
       { label: 'Discovery', detail: 'Product definition, scope, and the shape of the thing before code' },
       { label: 'Design', detail: 'Interface and interaction design, design system, prototypes' },
-      { label: 'Engineering', detail: 'Frontend and backend, built to a standard we would run ourselves' },
+      { label: 'Engineering', detail: 'Frontend and backend development, built to be maintained' },
       { label: 'Operations', detail: 'Deployment, monitoring, and the work that keeps it alive after launch' },
     ],
   },
@@ -48,17 +47,17 @@ export const LANES: Lane[] = [
     metaDescription:
       'CMS, CRM, ERP, and payments wired together so they actually behave. The integration work everything else quietly depends on, built and monitored to a product standard.',
     summary:
-      'CMS, CRM, ERP, and payments wired together so they actually behave. The unglamorous work everything else depends on.',
+      'Connecting your CMS, CRM, ERP, and payments so data flows between them correctly and nobody has to re-key it.',
     situation:
-      'Tools that almost talk to each other, and people patching the gap between them by hand.',
-    lead: 'We connect the systems a business already runs on so they behave as one. This is the plumbing nobody photographs and everything depends on.',
+      'Your tools almost talk to each other, and someone on the team spends hours copying data between them.',
+    lead: 'We connect the systems your business already uses so information moves between them reliably.',
     body: [
-      'A business accumulates tools. A CMS, a CRM, an ERP, a payment processor, a dozen point solutions, each correct on its own and none of them speaking the same language. The cost shows up as duplicate data, manual re-entry, and numbers that do not reconcile. We make them behave.',
-      'Integration work is unforgiving because it fails quietly. A webhook that silently drops, a sync that runs backward, a total that is off by a rounding error nobody can find. We build these connections to be observable and correct, so when something does go wrong you find out before your customer does.',
+      'Over time a business picks up a CMS, a CRM, an ERP, a payment processor, and a handful of smaller tools. Each one works fine on its own, but they rarely agree with each other. The result is duplicate records, manual re-entry, and reports that do not match.',
+      'Integrations tend to fail quietly: a webhook that drops, a sync that stops overnight, a total that is off by a few cents. We build them with logging and alerts, so when something breaks you hear about it before a customer does.',
     ],
     included: [
       { label: 'Architecture', detail: 'Integration design across the systems you already run' },
-      { label: 'Plumbing', detail: 'APIs, webhooks, and event flows that are observable, not silent' },
+      { label: 'Plumbing', detail: 'APIs, webhooks, and event flows with logging and alerts' },
       { label: 'Data', detail: 'Modeling, migration, and reconciliation so the numbers agree' },
       { label: 'Payments', detail: 'Billing and payment flows wired to behave under real load' },
     ],
@@ -71,13 +70,13 @@ export const LANES: Lane[] = [
     metaDescription:
       'For established businesses: found on search, fast on a phone, and built to convert. Modern without the agency theater, by a studio held to a product standard.',
     summary:
-      'For established businesses: found on search, fast on a phone, built to convert. Modern, without the agency theater.',
+      'For established businesses whose website has fallen behind: faster pages, better search visibility, and a clearer path to getting in touch.',
     situation:
-      'Real customers and a real reputation, sitting behind a website that makes you look a decade behind both.',
-    lead: 'We make established businesses genuinely modern. Found on search, fast on a phone, and built so the visit turns into a customer.',
+      'You have loyal customers and a good reputation, but your website looks and works like it is ten years old.',
+    lead: 'We help established businesses bring their websites up to date: easier to find on search, fast on a phone, and clear about what to do next.',
     body: [
-      'An established business usually has the hardest part already solved. It has customers, a reputation, and a thing people actually want. What it often has is a digital presence that undersells all of it: slow, hard to find, awkward on the device most people are holding when they look.',
-      'Modern is not a coat of paint. It is the site loading instantly, ranking for what you sell, reading clearly on a phone, and making the next step obvious. We bring the same standard we hold our own product to, without the agency theater, the jargon, or the retainer that bills for motion instead of results.',
+      'An established business has usually solved the hard part already. It has customers, a reputation, and something people want. The website is often what lags behind: slow to load, hard to find, and awkward on a phone, which is where most people will see it first.',
+      'Fixing that is mostly practical work: rebuilding pages so they load quickly, structuring content so search engines understand what you sell, and making it obvious how to call, book, or buy. We keep the process simple and explain what we are doing in plain terms.',
     ],
     included: [
       { label: 'Rebuild', detail: 'A site that is fast by construction and reads clearly on a phone' },
@@ -94,16 +93,16 @@ export const LANES: Lane[] = [
     metaDescription:
       'Senior product direction for teams that need the judgment, not another full-time hire. Strategy, prioritization, and standards held by an operator who ships.',
     summary:
-      'Senior product direction for teams that need the judgment, not another full-time hire to carry it.',
+      'Part-time senior product leadership for teams that need someone to set priorities but are not ready for a full-time hire.',
     situation:
-      'A team and a roadmap, and no one person whose actual job is deciding what right is.',
-    lead: 'We provide senior product direction for teams that need the judgment, not another full-time hire to carry it.',
+      'You have a team and a roadmap, but nobody whose job is deciding what gets built next and why.',
+    lead: 'We act as your product lead on a part-time basis, for teams that need senior direction but not a full-time hire.',
     body: [
-      'Plenty of teams have engineers, a roadmap, and a backlog, and still ship the wrong thing. What is missing is the person who decides what right is, says no to the easy version, and holds the standard when a date is pushing the other way. That role does not always need to be full time. It always needs to be senior.',
-      'We embed as the product owner you would hire if you could find one, at the level of involvement the work actually requires. We set direction, sharpen priorities, write the standard down, and stay accountable for the outcome. This is the same judgment we apply to our own product, rented by the part you need.',
+      'Plenty of teams have good engineers, a roadmap, and a full backlog, and still end up building the wrong things. Often what is missing is one person who owns the priorities, makes the hard calls on scope, and keeps quality from slipping when deadlines get tight. That role does not always need to be full time.',
+      'We join your team as product owner for as many hours as the work needs. We set direction, sort priorities, document the quality bar, and stay accountable for the results, the same way we run our own product.',
     ],
     included: [
-      { label: 'Direction', detail: 'Product strategy and a roadmap tied to outcomes, not output' },
+      { label: 'Direction', detail: 'Product strategy and a roadmap tied to measurable goals' },
       { label: 'Prioritization', detail: 'Hard calls on what ships, what waits, and what gets cut' },
       { label: 'Standards', detail: 'A written bar for quality the team can hold without you in the room' },
       { label: 'Accountability', detail: 'A senior owner on the hook for the result, at a fraction of a hire' },
@@ -118,13 +117,13 @@ export const LANES: Lane[] = [
     metaDescription:
       'Replacing the core platform a business runs on, without taking the business offline. Staged cutover, legacy retirement, compliance, and data migration, held to a product standard.',
     summary:
-      'Replacing the system a business actually runs on, while it keeps running on it. The legacy stack retires on a schedule. Nothing goes dark.',
+      'Replacing the core system a business runs on, in stages, so operations keep going while the old system is retired.',
     situation:
-      'A system of record older than most of your staff, holding the entire operation together, and no safe way anyone can see to replace it.',
-    lead: 'We replace the platform a business runs on without taking the business offline. The legacy system retires on a schedule, not over a weekend.',
+      'Your core system is older than most of your staff, everything depends on it, and nobody can see a safe way to replace it.',
+    lead: 'We replace the platform a business runs on without taking the business offline. The old system is retired gradually, on a planned schedule.',
     body: [
-      'The core system is the one nobody will let you touch. It holds the orders, the money, the legal record, and the accumulated knowledge of everyone who ever built a workaround for its limits. Replacing it is not a technical problem first. It is a sequencing problem, and the sequence is what keeps revenue moving while the thing underneath it changes.',
-      'So we stage it. Old and new run alongside each other, bridged in both directions, until the new one has earned the traffic. Then the old one goes away. The half of this work nobody photographs is the half that decides whether it worked: custody and provenance for every object of value moving through the operation, compliance rules encoded rather than remembered, and paperwork that has to be legally correct on the first attempt, in every jurisdiction you operate in.',
+      'The core system usually holds the orders, the money, the legal records, and years of workarounds people built around its limits. Replacing it is as much about planning the order of changes as it is about the new technology, because the business has to keep running the whole time.',
+      'We run the old and new systems side by side, keep data in sync between them, and move work over piece by piece once the new system has proven itself. Along the way we handle the less visible parts: tracking every asset through the move, building compliance rules into the system instead of relying on memory, and making sure required paperwork is correct in every jurisdiction you operate in.',
     ],
     included: [
       { label: 'Sequencing', detail: 'A staged rollout that retires the legacy system without ever taking the business offline' },

@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Reveal from '@/components/Reveal';
-import MeasureLine from '@/components/MeasureLine';
 import { SITE } from '@/lib/site';
 import { LANES, getLane, otherLanes } from '@/lib/lanes';
 
@@ -65,89 +63,60 @@ export default async function LanePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
-      {/* Hero stays static so the cross-page title morph reads cleanly. */}
-      <section className="lane-hero">
+      <section className="page-hero">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
-            <a href="/">{SITE.name}</a>
-            <span className="sep">/</span>
-            <a href="/work/">Work</a>
-            <span className="sep">/</span>
-            <span>{lane.code}</span>
+            <a href="/#services">Services</a>
           </nav>
-          <p className="eyebrow">{lane.code} / What we do</p>
-          <h1
-            className="lane-title"
-            style={{ viewTransitionName: `lane-title-${lane.slug}` }}
-          >
-            {lane.title}
-          </h1>
-          <p className="lane-lead">{lane.lead}</p>
-          <MeasureLine label={`Lane ${lane.code} · column`} />
+          <h1 className="page-title">{lane.title}</h1>
+          <p className="page-lead">{lane.lead}</p>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="lane-body">
-            <Reveal className="prose">
-              {lane.body.map((p, i) => (
-                <p key={i}>{p}</p>
+      <section className="page-body">
+        <div className="wrap lane-body">
+          <div className="prose">
+            {lane.body.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <div>
+            <h2 className="side-h">What&apos;s included</h2>
+            <dl className="included">
+              {lane.included.map((item) => (
+                <div key={item.label}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.detail}</dd>
+                </div>
               ))}
-            </Reveal>
-            <Reveal>
-              <p className="eyebrow" style={{ marginBottom: '1rem' }}>
-                What&apos;s included
-              </p>
-              <ul className="included">
-                {lane.included.map((item) => (
-                  <li key={item.label}>
-                    <span className="k">{item.label}</span>
-                    <span className="v">{item.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* CTA BAND */}
       <section className="band">
         <div className="wrap">
-          <Reveal as="p" className="eyebrow">
-            Start here
-          </Reveal>
-          <Reveal as="h2">
-            If this is the work, the next step is a conversation.
-          </Reveal>
-          <Reveal>
-            <a className="btn" href={`mailto:${SITE.email}`}>
-              {SITE.email}
-            </a>
-          </Reveal>
+          <h2>Sound like what you need?</h2>
+          <p>Tell us a little about the project and we&apos;ll take it from there.</p>
+          <a className="btn btn-light" href="/contact/">
+            Get in touch
+          </a>
         </div>
       </section>
 
-      {/* RELATED LANES */}
       <section className="related">
         <div className="wrap">
-          <Reveal className="sec-head">
-            <span className="eyebrow">Also</span>
-            <h2>The other lanes.</h2>
-          </Reveal>
-          <Reveal className="related-grid">
+          <h2 className="sec-title">Other services</h2>
+          <ul className="lanes">
             {otherLanes(lane.slug).map((l) => (
-              <a key={l.slug} className="lane" href={`/${l.slug}/`}>
-                <span className="idx">{l.code}</span>
-                <h3 style={{ viewTransitionName: `lane-title-${l.slug}` }}>
-                  {l.title}
-                </h3>
-                <p>{l.summary}</p>
-                <span className="go">Read more ↗</span>
-              </a>
+              <li key={l.slug}>
+                <a className="lane" href={`/${l.slug}/`}>
+                  <h3>{l.title}</h3>
+                  <p>{l.summary}</p>
+                </a>
+              </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
       </section>
     </>

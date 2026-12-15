@@ -1,33 +1,25 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Space_Grotesk, Space_Mono, Newsreader } from 'next/font/google';
+import { Libre_Franklin, Source_Serif_4 } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import TopBar from '@/components/TopBar';
 import Footer from '@/components/Footer';
-import GridOverlay from '@/components/GridOverlay';
 import './globals.css';
 
-// Display in a technical grotesque, body in a serif (the inverse of the
-// agency-default serif headline), data and labels in mono.
-const display = Space_Grotesk({
+// Two families: a Franklin Gothic revival for headings and interface text,
+// and a text serif for reading. Monospace falls back to the system stack.
+const display = Libre_Franklin({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const body = Newsreader({
+const body = Source_Serif_4({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '600'],
   style: ['normal', 'italic'],
   variable: '--font-body',
-  display: 'swap',
-});
-
-const mono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -68,7 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable}`}
     >
       <head>
         {/* Privacy-friendly analytics by Plausible */}
@@ -82,18 +74,12 @@ export default function RootLayout({
         </Script>
       </head>
       <body>
-        {/* Without JS there is no mechanism to trigger scroll reveals, so make
-            sure the content is simply visible. */}
-        <noscript>
-          <style>{`.rv{opacity:1 !important;transform:none !important}`}</style>
-        </noscript>
         <a className="skip" href="#main">
           Skip to content
         </a>
         <TopBar />
         <main id="main">{children}</main>
         <Footer />
-        <GridOverlay />
       </body>
     </html>
   );
