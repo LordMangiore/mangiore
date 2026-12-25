@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function NovaDemoPage() {
   return (
-    <Gate>
+    <div className="lab"><Gate>
       <NovaDemo />
-    </Gate>
+    </Gate></div>
   );
 }

@@ -6,7 +6,7 @@ export function randomSource() {
 }
 
 export function engrave(width: number) {
-  const paper = document.createElement('canvas');
+  const paper = typeof document === 'undefined' ? new OffscreenCanvas(width, width / 2) : document.createElement('canvas');
   paper.width = width;
   paper.height = width / 2;
   const c = paper.getContext('2d')!;

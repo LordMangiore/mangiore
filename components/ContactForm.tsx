@@ -35,8 +35,9 @@ export default function ContactForm() {
   if (state === 'done') {
     return (
       <div className="form-success" role="status">
-        <h2 className="success-h">Thanks, we got it.</h2>
+        <h2 className="success-h">It&apos;s in the mail.</h2>
         <p className="success-p">
+          Delivery times vary near the event horizon. Here on Earth,{' '}
           {SITE.principal.split(' ')[0]} will get back to you, usually within a
           day. If it&apos;s urgent, email{' '}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.

@@ -42,7 +42,6 @@ export default function Gate({ children }: { children: React.ReactNode }) {
     }
   };
 
-  if (!ready) return null;
   if (open) return <>{children}</>;
 
   return (
@@ -54,8 +53,8 @@ export default function Gate({ children }: { children: React.ReactNode }) {
           What is inside has trust issues, which is rather the point. Say the word and step in.
         </p>
         <form className={styles.gateForm} onSubmit={submit}>
-          <input className={styles.gateInput} name="pw" type="password" placeholder="the word" autoFocus aria-label="Password" />
-          <button className={styles.gateBtn} type="submit">Enter the lab</button>
+          <input className={styles.gateInput} disabled={!ready} name="pw" type="password" placeholder="the word" autoFocus aria-label="Password" />
+          <button className={styles.gateBtn} disabled={!ready} type="submit">Enter the lab</button>
         </form>
         <div className={styles.gateMsg}>{msg}</div>
         <p className={styles.gateHint}>

@@ -1,3 +1,5 @@
+import Traveler from '@/components/fall/Traveler';
+import Plate from '@/components/Plate';
 import Fall from '@/components/fall/Fall';
 import { SITE } from '@/lib/site';
 import { LANES } from '@/lib/lanes';
@@ -39,11 +41,13 @@ export default function Home() {
 
       <Fall>
         <section className="hero">
+          <div aria-hidden="true" className="exit" />
+          <div className="arrival"><Traveler pose="exit" /></div>
           <div className="wrap">
             <p className="dragged">
-              Sorry, we dragged you in here. But while you&apos;re here&hellip;
+              Ope, sorry, we dragged you in here. But while you’re here&hellip;
             </p>
-            <h1>We design, build, and run software.</h1>
+            <h1>We design, build, <br />and run software.</h1>
             <p className="sub">
               Mangiore is a small product studio near St. Louis. We build web
               apps and platforms, connect the systems a business already runs on,
@@ -70,8 +74,9 @@ export default function Home() {
             {LANES.map((l) => (
               <li key={l.slug}>
                 <a className="lane" href={`/${l.slug}/`}>
-                  <h3>{l.title}</h3>
-                  <p>{l.summary}</p>
+                  <Plate name={l.slug} />
+                  <div><h3>{l.title}</h3>
+                    <p>{l.summary}</p></div>
                 </a>
               </li>
             ))}
@@ -96,6 +101,7 @@ export default function Home() {
               </a>
             </p>
           </div>
+          <Plate name="deck" />
           <dl className="flag-spec">
             <div>
               <dt>Category</dt>
@@ -132,7 +138,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band distant">
         <div className="wrap">
           <h2>Have a project in mind?</h2>
           <p>

@@ -1,3 +1,4 @@
+import Plate from '@/components/Plate';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE } from '@/lib/site';
@@ -63,13 +64,16 @@ export default async function LanePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
-      <section className="page-hero">
+      <section className="page-hero illustrated">
         <div className="wrap">
+          <Plate name={lane.slug} />
+          <div>
           <nav className="crumbs" aria-label="Breadcrumb">
             <a href="/#services">Services</a>
           </nav>
           <h1 className="page-title">{lane.title}</h1>
           <p className="page-lead">{lane.lead}</p>
+          </div>
         </div>
       </section>
 

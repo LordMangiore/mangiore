@@ -24,7 +24,7 @@
 :global(html[data-fall='emerging']) .skip {
   display: none;
 }
-.stage canvas {
+.surface, .stage canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -37,6 +37,10 @@
   line-height: 0;
   filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000);
 }
+.traveler svg { overflow: visible; }
+@media (min-width: 760px) {
+  .traveler { width: clamp(84px, min(19.6vw, 14vh), 162px); }
+}
 .lines p {
   position: absolute;
   top: 81%;
@@ -44,7 +48,8 @@
   transform: translateY(-50%);
   text-align: center;
   font-size: clamp(1.35rem, 2.35vw, 2.45rem);
-  letter-spacing: -.025em;
+  font-family: var(--fell);
+  font-style: italic;
   line-height: 1.15;
   text-shadow: 0 1px 4px black, 0 0 16px black;
   opacity: 0;
@@ -58,9 +63,8 @@
   left: 50%;
   transform: translateX(-50%);
   bottom: 4%;
-  text-transform: uppercase;
-  font: 500 .67rem var(--display);
-  letter-spacing: .21em;
+  font: 500 .9rem var(--display);
+
   color: #d2c6ad;
 }
 .cue svg {
@@ -91,7 +95,7 @@
   outline-color: currentColor;
 }
 .again {
-  color: var(--steel);
+  color: var(--pine-bright);
   bottom: 0;
 }
 @media (max-height: 540px) {

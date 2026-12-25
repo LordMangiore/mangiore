@@ -1,3 +1,4 @@
+import Traveler from '@/components/fall/Traveler';
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
 import { SITE } from '@/lib/site';
@@ -30,6 +31,7 @@ export default function ContactPage() {
         <div className="contact-grid">
           <ContactForm />
           <aside className="contact-aside">
+            <div className="post"><Traveler pose="mail" /></div>
             <div className="aside-block">
               <h2 className="aside-h">What happens next</h2>
               <p>

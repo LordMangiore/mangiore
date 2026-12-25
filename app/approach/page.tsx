@@ -1,3 +1,4 @@
+import Plate from '@/components/Plate';
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { PRINCIPLES } from '@/lib/principles';
@@ -20,14 +21,17 @@ export const metadata: Metadata = {
 export default function ApproachPage() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero illustrated">
         <div className="wrap">
+          <Plate name="observations" />
+          <div>
           <h1 className="page-title">How we work</h1>
           <p className="page-lead">
             Most problems in software projects start long before the code, with
             small compromises nobody quite decided to make. These are the habits
             we use to avoid that.
           </p>
+          </div>
         </div>
       </section>
 

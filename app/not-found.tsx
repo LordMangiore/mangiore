@@ -1,72 +1,38 @@
-'use client';
-
-import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import Traveler from '@/components/fall/Traveler';
 import { SITE } from '@/lib/site';
-import styles from './not-found.module.css';
 
 export default function NotFound() {
-  const g = useRef<SVGGElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const el = g.current;
-    if (!el) return;
-    const onMove = (e: MouseEvent) => {
-      const x = e.clientX / window.innerWidth - 0.5;
-      const y = e.clientY / window.innerHeight - 0.5;
-      el.style.transform = `translate(${(x * 16).toFixed(1)}px, ${(y * 12).toFixed(1)}px)`;
-    };
-    window.addEventListener('mousemove', onMove);
-    return () => window.removeEventListener('mousemove', onMove);
-  }, []);
-
   return (
-    <section className="hero">
+    <section className="missing">
       <div className="wrap">
-        <p className="kicker">404</p>
-
-        <div className={styles.bignum} aria-hidden="true">
-          4<span className={styles.accent}>0</span>4
+        <div className="adrift" aria-hidden="true">
+          <svg viewBox="0 0 500 340" fill="none" stroke="currentColor">
+            <path id="cord" d="M378 156C320 184 235 344 121 257S197 117 172 212S14 169 64 51" strokeWidth="6" />
+            <use href="#cord" stroke="var(--paper)" strokeWidth="2" strokeDasharray="4 1" />
+            <path d="M64 51l6-13q14-9 9 1l-4 6" strokeWidth="4" />
+          </svg>
+          <Traveler pose="lost" />
         </div>
-
-        <svg className={styles.viz} viewBox="0 0 600 120" role="img" aria-label="A measured path with a single point drifted off the line.">
-          <line className={styles.line} x1="20" y1="86" x2="580" y2="86" stroke="var(--rule)" strokeWidth="1.5" />
-          {[20, 100, 180, 260, 340, 420, 500, 580].map((x) => (
-            <line key={x} x1={x} y1="86" x2={x} y2="92" stroke="var(--rule)" strokeWidth="1" />
-          ))}
-          <circle cx="300" cy="86" r="3.5" fill="var(--steel)" opacity="0.5" />
-          <text className={styles.label} x="300" y="108" textAnchor="middle">expected here</text>
-
-          <g ref={g} className={styles.parallax}>
-            <g className={styles.drift}>
-              <line x1="452" y1="86" x2="452" y2="40" stroke="var(--pine-bright)" strokeWidth="1" strokeDasharray="3 3" />
-              <circle cx="452" cy="34" r="6" fill="var(--pine)" />
-              <text className={styles.label} x="466" y="31" style={{ fill: 'var(--pine)' }}>this page</text>
-              <text className={styles.label} x="466" y="45">anchor: not found</text>
-            </g>
-          </g>
-        </svg>
-
-        <h1 className="page-title" style={{ maxWidth: '20ch' }}>
-          We couldn&apos;t find that page.
-        </h1>
+        <div>
+          <p className="kicker">404</p>
+          <h1 className="page-title">Ope. Nothing out here.</h1>
         <p className="page-lead">
           The link may be out of date, or the page may have moved. Try the
           homepage instead.
         </p>
 
         <div className="actions">
-          <Link className="btn btn-solid" href="/">
+          <a className="btn btn-solid" href="/">
             Back to {SITE.name}
-          </Link>
+          </a>
         </div>
 
         <p style={{ marginTop: '1.5rem' }}>
-          <Link className={styles.labLink} href="/lab/">
+          <a className="text-link" href="/lab/">
             &hellip; or slip into the lab &rarr;
-          </Link>
+          </a>
         </p>
+        </div>
       </div>
     </section>
   );

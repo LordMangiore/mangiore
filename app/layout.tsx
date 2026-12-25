@@ -1,13 +1,19 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Libre_Franklin, Source_Serif_4 } from 'next/font/google';
+import { IM_Fell_Double_Pica, Libre_Franklin, Source_Serif_4 } from 'next/font/google';
 import { SITE } from '@/lib/site';
 import TopBar from '@/components/TopBar';
 import Footer from '@/components/Footer';
 import './globals.css';
 
-// Two families: a Franklin Gothic revival for headings and interface text,
-// and a text serif for reading. Monospace falls back to the system stack.
+const fell = IM_Fell_Double_Pica({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-fell',
+  display: 'swap',
+});
+
 const display = Libre_Franklin({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
@@ -61,7 +67,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning /* the home page marks <html> before it paints */
-      className={`${display.variable} ${body.variable}`}
+      className={`${fell.variable} ${display.variable} ${body.variable}`}
     >
       <head>
         {/* Privacy-friendly analytics by Plausible */}

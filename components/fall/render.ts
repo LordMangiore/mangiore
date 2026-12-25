@@ -46,7 +46,8 @@ export function createRenderer(gl: WebGL2RenderingContext, mobile: boolean) {
     gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    const plate = engrave(Math.min(mobile ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)));
+    const size = Math.min(mobile ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+    const plate = engrave(size);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, plate);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -59,8 +60,8 @@ export function createRenderer(gl: WebGL2RenderingContext, mobile: boolean) {
     gl.clearColor(.019, .019, .016, 1);
     return {
       dispose,
-      draw(t: number, w: number, h: number, radius: number, cy: number) {
-        const dpr = Math.min(devicePixelRatio, w < 700 ? 1.5 : 2, 2560 / Math.max(w, h));
+      draw(t: number, w: number, h: number, radius: number, cy: number, pixelRatio: number) {
+        const dpr = Math.min(pixelRatio, w < 700 ? 1.5 : 2, 2560 / Math.max(w, h));
         const width = Math.round(w * dpr);
         const height = Math.round(h * dpr);
         if (gl.canvas.width !== width || gl.canvas.height !== height) {

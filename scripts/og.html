@@ -1,77 +1,44 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { width: 1200px; height: 630px; }
-      body {
-        background: #f6f4ee;
-        color: #15140f;
-        font-family: 'Newsreader', Georgia, serif;
-        padding: 84px 88px;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+  <meta charset="utf-8">
+  <title>Mangiore</title>
+  <!-- Serve the repository root locally after npm run build.
+       Capture this template at 1200 x 630 with a 1x pixel ratio. -->
+  <style>
+    * { margin: 0; }
+    body { background: #f8f2e4; color: #11100d; width: 1200px; height: 630px; position: relative; }
+    body::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: url(../public/atlas/exit.webp) center / 1260px auto;
+      mix-blend-mode: multiply;
+      mask-image: linear-gradient(90deg, black, #0001 7% 44%,black 59%);
+    }
+    main { position: absolute; top: 129px; left: 78px; }
+    h1 { font: 400 127px/1.16 Fell, Georgia; }
+    p { font: italic 44px/1.12 Caption, Georgia; max-width: 510px; margin: 15px 0; }
+    footer { display: flex; justify-content: space-between; inset: auto 78px 40px;
+      position: absolute; font: 19px Franklin, sans-serif; border-top: 1px solid; padding-top: 16px; }
+  </style>
+  <main>
+    <h1>Mangiore.</h1>
+    <p>We build great digital things. We ship our own to prove it.</p>
+  </main>
+  <footer><span>mangiore.com</span><span>Digital Product &amp; Systems Studio</span><span>Built to a standard</span></footer>
+  <script>
+    // Resolve the local, content-hashed Next font exports without fetching Google.
+    async function fonts() {
+      const page = new DOMParser().parseFromString(await (await fetch('../out/index.html')).text(), 'text/html');
+      const sheets = await Promise.all([...page.querySelectorAll('link[rel=stylesheet]')].map(async el =>
+        (await fetch('../out'+el.getAttribute('href'))).text()));
+      for (const [name,match,style] of [['Fell','IM Fell','normal'],['Caption','IM Fell','italic'],['Franklin','Libre','normal']]) {
+        const block = sheets.join('').split('@font-face').find(s => {
+          const rule = s.split('}')[0];
+          return rule.includes(match) && rule.includes('font-style:'+style) && rule.includes('font-weight:400') && rule.includes('-s.p.woff2');
+        });
+        const file = block.match(/[\w-]+-s\.p\.woff2/)[0];
+        document.fonts.add(await new FontFace(name,'url(../out/_next/static/media/'+file+')',{style}).load());
       }
-      /* corner registration mark */
-      .mark {
-        position: absolute; top: 40px; left: 40px; width: 18px; height: 18px;
-        background:
-          linear-gradient(#928c80, #928c80) center / 100% 1.5px no-repeat,
-          linear-gradient(#928c80, #928c80) center / 1.5px 100% no-repeat;
-        opacity: .6;
-      }
-      .eyebrow {
-        font-family: 'Space Mono', monospace; font-weight: 700;
-        font-size: 19px; letter-spacing: .18em; text-transform: uppercase;
-        color: #928c80;
-      }
-      .word {
-        font-family: 'Space Grotesk', sans-serif; font-weight: 600;
-        letter-spacing: -.04em; font-size: 150px; line-height: .9;
-        margin-top: 4px;
-      }
-      .word .dot { color: #2f6a51; }
-      .line {
-        font-size: 44px; line-height: 1.18; color: #46443c; max-width: 19ch;
-        margin-top: 26px;
-      }
-      .line em { font-style: italic; }
-      .rule {
-        position: relative; height: 1.5px; background: #dcd7cc; margin-top: 8px;
-      }
-      .rule::before, .rule::after {
-        content: ''; position: absolute; top: -6px; width: 1.5px; height: 14px; background: #dcd7cc;
-      }
-      .rule::before { left: 0; } .rule::after { right: 0; }
-      .specrow {
-        display: flex; justify-content: space-between; margin-top: 16px;
-        font-family: 'Space Mono', monospace; font-size: 18px;
-        letter-spacing: .14em; text-transform: uppercase; color: #928c80;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="mark"></div>
-    <div>
-      <div class="eyebrow">Digital Product &amp; Systems Studio</div>
-      <div class="word">Mangiore<span class="dot">.</span></div>
-      <div class="line">We build great digital things. We ship <em>our own</em> to prove it.</div>
-    </div>
-    <div>
-      <div class="rule"></div>
-      <div class="specrow">
-        <span>mangiore.com</span>
-        <span>Built to a standard</span>
-      </div>
-    </div>
-  </body>
+    }
+    window.ready = fonts();
+  </script>
 </html>
