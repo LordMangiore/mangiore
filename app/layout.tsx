@@ -60,6 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning /* the home page marks <html> before it paints */
       className={`${display.variable} ${body.variable}`}
     >
       <head>

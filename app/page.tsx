@@ -1,3 +1,4 @@
+import Fall from '@/components/fall/Fall';
 import { SITE } from '@/lib/site';
 import { LANES } from '@/lib/lanes';
 import { PRINCIPLES } from '@/lib/principles';
@@ -36,26 +37,31 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
 
-      <section className="hero">
-        <div className="wrap">
-          <h1>We design, build, and run software.</h1>
-          <p className="sub">
-            Mangiore is a small product studio near St. Louis. We build web
-            apps and platforms, connect the systems a business already runs on,
-            and help established companies catch up online. We also run our own
-            product, {SITE.flagship.name}, so we live with the same decisions we
-            make for clients.
-          </p>
-          <div className="actions">
-            <a className="btn btn-solid" href="/contact/">
-              Start a project
-            </a>
-            <a className="text-link" href="#services">
-              See what we do
-            </a>
+      <Fall>
+        <section className="hero">
+          <div className="wrap">
+            <p className="dragged">
+              Sorry, we dragged you in here. But while you&apos;re here&hellip;
+            </p>
+            <h1>We design, build, and run software.</h1>
+            <p className="sub">
+              Mangiore is a small product studio near St. Louis. We build web
+              apps and platforms, connect the systems a business already runs on,
+              and help established companies catch up online. We also run our own
+              product, {SITE.flagship.name}, so we live with the same decisions we
+              make for clients.
+            </p>
+            <div className="actions">
+              <a className="btn btn-solid" href="/contact/">
+                Start a project
+              </a>
+              <a className="text-link" href="#services">
+                See what we do
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Fall>
 
       <section id="services" className="services">
         <div className="wrap">

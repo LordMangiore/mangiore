@@ -269,6 +269,48 @@ section {
   margin-top: 2.25rem;
 }
 
+/* ---- the fall (home page only, see components/fall) ---- */
+.dragged {
+  display: none;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-style: italic;
+  color: var(--pine-bright);
+  margin-bottom: 1.25rem;
+}
+html[data-fall] .dragged {
+  display: block;
+}
+html[data-fall] {
+  --fall-distance: 440vh;
+  --fall-distance: 440svh;
+  overflow-anchor: none;
+}
+html[data-fall] .topbar {
+  position: absolute;
+  inset: var(--fall-distance) 0 auto;
+  z-index: 50;
+  background: var(--paper);
+}
+html[data-fall='emerging'] .topbar,
+html[data-fall='falling'] .topbar {
+  position: fixed;
+  top: 0;
+}
+html[data-fall='falling'] .topbar {
+  background: linear-gradient(#050504b0, transparent);
+  border-color: transparent;
+  color: var(--paper);
+}
+html[data-fall='falling'] .topbar :is(.nav a, .menu > summary) {
+  color: var(--paper);
+}
+html[data-fall] .menu-panel {
+  color: var(--ink);
+}
+html[data-fall] .hero {
+  border-top: 69px solid transparent;
+}
+
 /* ---- services list ---- */
 .services {
   border-top: 1px solid var(--rule);
